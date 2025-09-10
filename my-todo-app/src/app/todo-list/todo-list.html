@@ -1,0 +1,57 @@
+<div class="container">
+    <h1>To-Do list</h1>
+<form #myForm="ngForm" (ngSubmit)="onSubmit(myForm)">
+  <div class="mb-3">
+    <label for="task" class="form-label">Task to complete</label>
+    <input type="text"placeholder ="Enter your task here" 
+        [(ngModel)] = "newTask" name = "newTask"
+    class="form-control" id="task" aria-describedby="task" required>
+    <div *ngIf="myForm.invalid && myForm.dirty" id="errormsg" class="form-text">Required field</div>
+  </div>
+
+  <button type="submit" class="btn btn-primary" [disabled] = "myForm.invalid">Submit</button>
+</form>
+<hr>
+<table class="table">
+  <thead>
+    <tr>
+    <th scope="col">Task</th>
+    <th scope="col">Completed</th>
+    <th scope="col">Edit</th>
+    <th scope="col">Save</th>
+    <th scope="col">Delete</th>
+
+    </tr>
+  </thead>
+  <tbody>
+    @for(item of taskArray; track item;let idx=$index) {
+       <tr>
+        <td>
+        <input type="text" #taskinp class="form-control" value="{{item.taskName}}" [readOnly]="item.isReadOnly"
+         [ngClass]="{'edit': !item.isReadOnly, 'noedit': item.isReadOnly, 'crossed': item.isCompleted}">
+        </td>
+        <td> <input type="checkbox" class="form-check-input" id="checkbox" (change) ="onComplete(idx)"></td>
+        <td><button class="btn btn-warning btn-sm action" (click)="onEdit(idx)" [disabled]="!item.isReadOnly" 
+         
+          >Edit</button></td>
+        <td><button class="btn btn-info btn-sm action" (click)="onSave(idx,taskinp.value)" [disabled]="item.isReadOnly">Save</button></td>
+        <td><button class="btn btn-danger btn-sm action" (click)="onDelete(idx)">Delete</button></td>
+      </tr>  
+    } @empty {
+        <p>There are no Tasks</p>
+    }
+
+<!-- 
+    <tr *ngFor="let item of taskArray">
+      <td>{{item.taskName}}</td>
+      <td> <input type="checkbox" class="form-check-input" id="checkbox"></td>
+      <td><button class="btn btn-warning btn-sm action">Edit</button></td>
+      <td><button class="btn btn-info btn-sm action">Save</button></td>
+     <td><button class="btn btn-danger btn-sm action">Delete</button></td>
+    </tr> -->
+  
+  </tbody>
+</table>
+<p>Task Count: {{count()}}</p>
+
+</div>
