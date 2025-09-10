@@ -1,6 +1,15 @@
 {
   "version": 2,
   "builds": [
-    { "src": "dist/my-todo-app/**", "use": "@vercel/static" }
+    {
+      "src": "dist/my-todo-app/browser/**",
+      "use": "@vercel/static"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/(.*)",
+      "dest": "/index.html"
+    }
   ]
 }
